@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>–Ь–Њ–Є –њ–ї–∞–љ—Л</title>
+<title>Мои планы</title>
 <meta name="theme-color" content="#191919">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="–Я–ї–∞–љ—Л">
+<meta name="apple-mobile-web-app-title" content="Планы">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -120,49 +120,49 @@ dialog .btns .sp{flex:1}
 </head>
 <body>
 <aside id="side">
-  <div class="brand"><span>рЯУЛ –Ь–Њ–Є –њ–ї–∞–љ—Л</span></div>
+  <div class="brand"><span>📋 Мои планы</span></div>
   <div id="tree"></div>
-  <button class="newroot" id="newRoot">+ –Э–Њ–≤—Л–є —А–∞–Ј–і–µ–ї</button>
+  <button class="newroot" id="newRoot">+ Новый раздел</button>
   <div class="sfoot">
-    <button class="sbtn" id="export">вђЗ –≠–Ї—Б–њ–Њ—А—В</button>
-    <button class="sbtn" id="import">вђЖ –Ш–Љ–њ–Њ—А—В</button>
-    <button class="sbtn" id="cur">рЯТ± –Т–∞–ї—О—В–∞</button>
-    <button class="sbtn" id="sync" style="flex-basis:100%">вШБ –Ю–±–ї–∞–Ї–Њ</button>
+    <button class="sbtn" id="export">⬇ Экспорт</button>
+    <button class="sbtn" id="import">⬆ Импорт</button>
+    <button class="sbtn" id="cur">💱 Валюта</button>
+    <button class="sbtn" id="sync" style="flex-basis:100%">☁ Облако</button>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </aside>
 <div id="scrim"></div>
 <div id="main">
-  <div class="top"><button class="burger" id="burger">вШ∞</button><b id="topTitle"></b></div>
+  <div class="top"><button class="burger" id="burger">☰</button><b id="topTitle"></b></div>
   <div class="wrap" id="view"></div>
 </div>
 
 <dialog id="dlg">
   <form method="dialog" id="dform">
-    <h3>–Ч–∞–і–∞—З–∞</h3>
-    <label>–І—В–Њ –љ—Г–ґ–љ–Њ —Б–і–µ–ї–∞—В—М</label><input id="d-text" required>
-    <label>–Ч–∞–Љ–µ—В–Ї–∞</label><textarea id="d-note" rows="3"></textarea>
+    <h3>Задача</h3>
+    <label>Что нужно сделать</label><input id="d-text" required>
+    <label>Заметка</label><textarea id="d-note" rows="3"></textarea>
     <div class="two">
-      <div><label>–Я—А–Є–Њ—А–Є—В–µ—В</label><select id="d-pr"><option value="1">рЯФі –Т—Л—Б–Њ–Ї–Є–є</option><option value="2">рЯЯ† –°—А–µ–і–љ–Є–є</option><option value="3">вЪ™ –Э–Є–Ј–Ї–Є–є</option></select></div>
-      <div><label>–Э—Г–ґ–љ–∞—П —Б—Г–Љ–Љ–∞</label><input id="d-amt" inputmode="decimal" placeholder="0"></div>
-      <div><label>–°—В–∞—В—Г—Б</label><select id="d-st">${'' }</select></div>
-      <div><label>–°—А–Њ–Ї</label><input id="d-due" type="date"></div>
-      <div><label>–†–∞–Ј–і–µ–ї</label><select id="d-sec"></select></div>
+      <div><label>Приоритет</label><select id="d-pr"><option value="1">🔴 Высокий</option><option value="2">🟠 Средний</option><option value="3">⚪ Низкий</option></select></div>
+      <div><label>Нужная сумма</label><input id="d-amt" inputmode="decimal" placeholder="0"></div>
+      <div><label>Статус</label><select id="d-st">${'' }</select></div>
+      <div><label>Срок</label><input id="d-due" type="date"></div>
+      <div><label>Раздел</label><select id="d-sec"></select></div>
     </div>
-    <div id="d-blkw" style="display:none"><label>вЫФ –І—В–Њ –±–ї–Њ–Ї–Є—А—Г–µ—В?</label><input id="d-blk" placeholder="–Э–∞–њ—А–Є–Љ–µ—А: –ґ–і—Г –Њ—В–≤–µ—В –Њ—В –њ–Њ–і—А—П–і—З–Є–Ї–∞"></div>
-    <div class="btns"><button type="button" class="ghost danger" id="d-del">–£–і–∞–ї–Є—В—М</button><span class="sp"></span><button type="button" class="ghost" id="d-cancel">–Ю—В–Љ–µ–љ–∞</button><button class="primary">–°–Њ—Е—А–∞–љ–Є—В—М</button></div>
+    <div id="d-blkw" style="display:none"><label>⛔ Что блокирует?</label><input id="d-blk" placeholder="Например: жду ответ от подрядчика"></div>
+    <div class="btns"><button type="button" class="ghost danger" id="d-del">Удалить</button><span class="sp"></span><button type="button" class="ghost" id="d-cancel">Отмена</button><button class="primary">Сохранить</button></div>
   </form>
 </dialog>
 
 <dialog id="sdlg">
   <form method="dialog" onsubmit="return false">
-    <h3>вШБ –Ю–±–ї–∞—З–љ–∞—П —Б–Є–љ—Е—А–Њ–љ–Є–Ј–∞—Ж–Є—П</h3>
-    <div style="font-size:12px;color:var(--muted)">–Ф–∞–љ–љ—Л–µ —Б–Њ—Е—А–∞–љ—П—О—В—Б—П –≤ –≤–∞—И–µ–Љ –њ—А–Њ–µ–Ї—В–µ Supabase –Є –і–Њ—Б—В—Г–њ–љ—Л –љ–∞ –≤—Б–µ—Е —Г—Б—В—А–Њ–є—Б—В–≤–∞—Е. –Р–і—А–µ—Б –Є –Ї–ї—О—З вАФ –≤ Supabase: Project Settings вЖТ API. –Ш–љ—Б—В—А—Г–Ї—Ж–Є—П –≤ README.</div>
+    <h3>☁ Облачная синхронизация</h3>
+    <div style="font-size:12px;color:var(--muted)">Данные сохраняются в вашем проекте Supabase и доступны на всех устройствах. Адрес и ключ — в Supabase: Project Settings → API. Инструкция в README.</div>
     <label>Project URL</label><input id="s-url" placeholder="https://xxxx.supabase.co" autocomplete="off">
-    <label>anon public key</label><input id="s-key" placeholder="eyJвА¶" autocomplete="off">
-    <div class="two"><div><label>–Я–Њ—З—В–∞</label><input id="s-email" type="email" autocomplete="username"></div><div><label>–Я–∞—А–Њ–ї—М</label><input id="s-pw" type="password" autocomplete="current-password"></div></div>
+    <label>anon public key</label><input id="s-key" placeholder="eyJ…" autocomplete="off">
+    <div class="two"><div><label>Почта</label><input id="s-email" type="email" autocomplete="username"></div><div><label>Пароль</label><input id="s-pw" type="password" autocomplete="current-password"></div></div>
     <div id="s-msg" style="font-size:13px;margin-top:12px;min-height:18px;color:var(--muted)"></div>
-    <div class="btns"><button type="button" class="ghost danger" id="s-out" style="display:none">–Т—Л–є—В–Є</button><span class="sp"></span><button type="button" class="ghost" id="s-up">–†–µ–≥–Є—Б—В—А–∞—Ж–Є—П</button><button type="button" class="primary" id="s-in">–Т–Њ–є—В–Є</button><button type="button" class="ghost" id="s-close">вЬХ</button></div>
+    <div class="btns"><button type="button" class="ghost danger" id="s-out" style="display:none">Выйти</button><span class="sp"></span><button type="button" class="ghost" id="s-up">Регистрация</button><button type="button" class="primary" id="s-in">Войти</button><button type="button" class="ghost" id="s-close">✕</button></div>
   </form>
 </dialog>
 
@@ -175,17 +175,17 @@ const todayStr=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6
 
 function load(){
   try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.nodes)return s}catch(e){}
-  try{const o=JSON.parse(localStorage.getItem('tracker-v1'));if(o&&o.blocks)return{cur:'all',cur_:'—Б—Г–Љ',sub:true,sort:'pr',showDone:true,currency:'—Б—Г–Љ',
+  try{const o=JSON.parse(localStorage.getItem('tracker-v1'));if(o&&o.blocks)return{cur:'all',cur_:'сум',sub:true,sort:'pr',showDone:true,currency:'сум',
     nodes:o.blocks.map(b=>({id:b.id,title:b.title,parent:null,open:true,tasks:b.tasks.map(t=>({id:t.id,text:t.text,note:'',done:t.done,pr:t.pr,amount:0,due:t.due||'',created:Date.now()}))}))}}catch(e){}
   const a=uid(),b=uid(),c=uid(),d=uid();
-  return{cur:a,sub:true,sort:'pr',showDone:true,currency:'—Б—Г–Љ',nodes:[
-    {id:a,title:'рЯТЉ –†–∞–±–Њ—В–∞',parent:null,open:true,tasks:[{id:uid(),text:'–Я—А–Є–Љ–µ—А: –њ–Њ–і–≥–Њ—В–Њ–≤–Є—В—М –Њ—В—З—С—В',note:'–Ч–∞–Љ–µ—В–Ї–Є –Ї –Ј–∞–і–∞—З–µ',done:false,pr:1,amount:0,due:'',created:Date.now()}]},
-    {id:b,title:'рЯП† –Ф–Њ–Љ',parent:null,open:true,tasks:[]},
-    {id:c,title:'–†–µ–Љ–Њ–љ—В',parent:b,open:true,tasks:[{id:uid(),text:'–Ъ—Г–њ–Є—В—М –Ї—А–∞—Б–Ї—Г',note:'',done:false,pr:2,amount:450000,due:'',created:Date.now()}]},
-    {id:d,title:'вЬИпЄП –Я—Г—В–µ—И–µ—Б—В–≤–Є—П',parent:null,open:true,tasks:[]}]};
+  return{cur:a,sub:true,sort:'pr',showDone:true,currency:'сум',nodes:[
+    {id:a,title:'💼 Работа',parent:null,open:true,tasks:[{id:uid(),text:'Пример: подготовить отчёт',note:'Заметки к задаче',done:false,pr:1,amount:0,due:'',created:Date.now()}]},
+    {id:b,title:'🏠 Дом',parent:null,open:true,tasks:[]},
+    {id:c,title:'Ремонт',parent:b,open:true,tasks:[{id:uid(),text:'Купить краску',note:'',done:false,pr:2,amount:450000,due:'',created:Date.now()}]},
+    {id:d,title:'✈️ Путешествия',parent:null,open:true,tasks:[]}]};
 }
 let S=load();
-const ST={todo:'–Э–µ –љ–∞—З–∞—В–Њ',progress:'–Т —А–∞–±–Њ—В–µ',blocked:'–Ч–∞–±–ї–Њ–Ї–Є—А–Њ–≤–∞–љ–Њ',review:'–Э–∞ –њ—А–Њ–≤–µ—А–Ї–µ',done:'–У–Њ—В–Њ–≤–Њ'};
+const ST={todo:'Не начато',progress:'В работе',blocked:'Заблокировано',review:'На проверке',done:'Готово'};
 const migrate=()=>S.nodes.forEach(n=>n.tasks.forEach(t=>{if(!t.status)t.status=t.done?'done':'todo';if(t.blocker==null)t.blocker='';t.done=t.status==='done'}));
 migrate();
 const save=()=>{S.updated=Date.now();S.dirty=true;localStorage.setItem(K,JSON.stringify(S));schedulePush()};
@@ -203,16 +203,16 @@ function renderTree(){
   const row=(n,d)=>{
     const k=kids(n.id);
     return `<div class="row ${S.cur===n.id?'sel':''}" data-id="${n.id}" style="padding-left:${8+d*16}px">
-      <span class="car" data-act="tog">${k.length?(n.open?'вЦЊ':'вЦЄ'):''}</span>
+      <span class="car" data-act="tog">${k.length?(n.open?'▾':'▸'):''}</span>
       <span class="nm">${esc(n.title)}</span><span class="cnt">${openCount(n.id)||''}</span>
-      <span class="ra"><button data-act="sub" title="–Я–Њ–і—А–∞–Ј–і–µ–ї">пЉЛ</button><button data-act="ren" title="–Я–µ—А–µ–Є–Љ–µ–љ–Њ–≤–∞—В—М">вЬО</button><button data-act="del" title="–£–і–∞–ї–Є—В—М">вЬХ</button></span></div>`
+      <span class="ra"><button data-act="sub" title="Подраздел">＋</button><button data-act="ren" title="Переименовать">✎</button><button data-act="del" title="Удалить">✕</button></span></div>`
       +(n.open?k.map(c=>row(c,d+1)).join(''):'');
   };
   const total=S.nodes.reduce((s,n)=>s+n.tasks.filter(t=>!t.done).length,0);
-  $('#tree').innerHTML=`<div class="row ${S.cur==='all'?'sel':''}" data-id="all"><span class="car"></span><span class="nm">рЯПБ –Ю–±–Ј–Њ—А вАФ –≤—Б—С</span><span class="cnt">${total||''}</span></div>`+kids(null).map(n=>row(n,0)).join('');
+  $('#tree').innerHTML=`<div class="row ${S.cur==='all'?'sel':''}" data-id="all"><span class="car"></span><span class="nm">🏁 Обзор — всё</span><span class="cnt">${total||''}</span></div>`+kids(null).map(n=>row(n,0)).join('');
 }
 
-const prName={1:'–Т—Л—Б–Њ–Ї–Є–є',2:'–°—А–µ–і–љ–Є–є',3:'–Э–Є–Ј–Ї–Є–є'};
+const prName={1:'Высокий',2:'Средний',3:'Низкий'};
 function renderMain(){
   const id=S.cur,isAll=id==='all',n=isAll?null:node(id);
   const list=tasksIn(id);
@@ -220,12 +220,12 @@ function renderMain(){
   const need=open.reduce((s,x)=>s+(+x.t.amount||0),0),paid=done.reduce((s,x)=>s+(+x.t.amount||0),0);
   const blocked=open.filter(x=>x.t.status==='blocked').length;
   const pct=list.length?Math.round(done.length/list.length*100):0;
-  const title=isAll?'–Ю–±–Ј–Њ—А':n.title;
+  const title=isAll?'Обзор':n.title;
   $('#topTitle').textContent=title;
-  const crumbs=isAll?'':`<div class="crumbs"><a data-go="all">–Ю–±–Ј–Њ—А</a>${path(id).slice(0,-1).map(p=>` / <a data-go="${p.id}">${esc(p.title)}</a>`).join('')}</div>`;
+  const crumbs=isAll?'':`<div class="crumbs"><a data-go="all">Обзор</a>${path(id).slice(0,-1).map(p=>` / <a data-go="${p.id}">${esc(p.title)}</a>`).join('')}</div>`;
   const subs=kids(isAll?null:id);
   const subsHtml=subs.length?`<div class="subs">${subs.map(s=>{const m=[s.id,...desc(s.id)].flatMap(i=>node(i).tasks).filter(t=>!t.done).reduce((a,t)=>a+(+t.amount||0),0);
-    return `<div class="chip" data-go="${s.id}">${esc(s.title)}<span>${openCount(s.id)} ¬Ј ${m?money(m):'вАФ'}</span></div>`}).join('')}</div>`:'';
+    return `<div class="chip" data-go="${s.id}">${esc(s.title)}<span>${openCount(s.id)} · ${m?money(m):'—'}</span></div>`}).join('')}</div>`:'';
   const t=todayStr(),soon=new Date(Date.now()+3*864e5).toISOString().slice(0,10);
   let rows=list.filter(x=>(S.showDone||!x.t.done)&&(!S.fstat||x.t.status===S.fstat));
   const cmp={pr:(a,b)=>a.t.pr-b.t.pr||(a.t.due||'9').localeCompare(b.t.due||'9')||a.t.created-b.t.created,
@@ -233,31 +233,31 @@ function renderMain(){
     amt:(a,b)=>(b.t.amount||0)-(a.t.amount||0),
     new:(a,b)=>b.t.created-a.t.created}[S.sort];
   rows.sort((a,b)=>(a.t.done-b.t.done)||cmp(a,b));
-  const rowHtml=x=>{const k=x.t;const dd=k.due?`<span class="due ${!k.done&&k.due<t?'late':(!k.done&&k.due<=soon?'soon':'')}">рЯУЕ ${k.due.split('-').reverse().slice(0,2).join('.')}</span>`:'<span></span>';
+  const rowHtml=x=>{const k=x.t;const dd=k.due?`<span class="due ${!k.done&&k.due<t?'late':(!k.done&&k.due<=soon?'soon':'')}">📅 ${k.due.split('-').reverse().slice(0,2).join('.')}</span>`:'<span></span>';
     return `<div class="task t${k.pr} ${k.done?'done':''}" data-t="${k.id}" data-s="${x.sec.id}">
       <input type="checkbox" data-act="chk" ${k.done?'checked':''}>
       <span class="pill p${k.pr}">${prName[k.pr]}</span>
-      <div class="tt"><span class="st s-${k.status}">${ST[k.status]}</span><span>${esc(k.text)}</span>${k.status==='blocked'&&k.blocker?`<small class="blk">вЫФ ${esc(k.blocker)}</small>`:''}${k.note?`<small>${esc(k.note.slice(0,90))}</small>`:''}${(isAll||x.sec.id!==id)?`<small>вЖ≥ ${esc(x.sec.title)}</small>`:''}</div>
+      <div class="tt"><span class="st s-${k.status}">${ST[k.status]}</span><span>${esc(k.text)}</span>${k.status==='blocked'&&k.blocker?`<small class="blk">⛔ ${esc(k.blocker)}</small>`:''}${k.note?`<small>${esc(k.note.slice(0,90))}</small>`:''}${(isAll||x.sec.id!==id)?`<small>↳ ${esc(x.sec.title)}</small>`:''}</div>
       ${dd}<span class="amt">${k.amount?money(k.amount):''}</span></div>`};
-  const add=isAll?`<div class="empty" style="padding:8px 0 14px;text-align:left">–Т—Л–±–µ—А–Є—В–µ —А–∞–Ј–і–µ–ї —Б–ї–µ–≤–∞, —З—В–Њ–±—Л –і–Њ–±–∞–≤–Є—В—М –Ј–∞–і–∞—З—Г.</div>`:
-  `<form class="addf" id="addf"><input class="f-text" name="text" placeholder="–Э–Њ–≤–∞—П –Ј–∞–і–∞—З–∞вА¶" required autocomplete="off">
-    <select name="pr" title="–Я—А–Є–Њ—А–Є—В–µ—В"><option value="1">рЯФі –Т—Л—Б–Њ–Ї–Є–є</option><option value="2" selected>рЯЯ† –°—А–µ–і–љ–Є–є</option><option value="3">вЪ™ –Э–Є–Ј–Ї–Є–є</option></select>
-    <input name="amount" inputmode="decimal" placeholder="–°—Г–Љ–Љ–∞, ${esc(S.currency)}" autocomplete="off"><input name="due" type="date" title="–°—А–Њ–Ї"><button>–Ф–Њ–±–∞–≤–Є—В—М</button></form>`;
+  const add=isAll?`<div class="empty" style="padding:8px 0 14px;text-align:left">Выберите раздел слева, чтобы добавить задачу.</div>`:
+  `<form class="addf" id="addf"><input class="f-text" name="text" placeholder="Новая задача…" required autocomplete="off">
+    <select name="pr" title="Приоритет"><option value="1">🔴 Высокий</option><option value="2" selected>🟠 Средний</option><option value="3">⚪ Низкий</option></select>
+    <input name="amount" inputmode="decimal" placeholder="Сумма, ${esc(S.currency)}" autocomplete="off"><input name="due" type="date" title="Срок"><button>Добавить</button></form>`;
   $('#view').innerHTML=`${crumbs}<h1>${esc(title)}</h1>
   <div class="stats">
-    <div class="stat"><small>–Ю—В–Ї—А—Л—В–Њ</small><b>${open.length}</b></div>
-    <div class="stat"><small>–Т—Л–њ–Њ–ї–љ–µ–љ–Њ</small><b>${done.length}</b></div>
-    <div class="stat ${blocked?'bad':''}"><small>–Ч–∞–±–ї–Њ–Ї–Є—А–Њ–≤–∞–љ–Њ</small><b>${blocked}</b></div>
-    <div class="stat money"><small>–Э—Г–ґ–љ–Њ –і–µ–љ–µ–≥</small><b>${money(need)}</b></div>
-    <div class="stat"><small>–£–ґ–µ –Ј–∞–Ї—А—Л—В–Њ</small><b>${money(paid)}</b></div></div>
+    <div class="stat"><small>Открыто</small><b>${open.length}</b></div>
+    <div class="stat"><small>Выполнено</small><b>${done.length}</b></div>
+    <div class="stat ${blocked?'bad':''}"><small>Заблокировано</small><b>${blocked}</b></div>
+    <div class="stat money"><small>Нужно денег</small><b>${money(need)}</b></div>
+    <div class="stat"><small>Уже закрыто</small><b>${money(paid)}</b></div></div>
   <div class="bar"><i style="width:${pct}%"></i></div>${subsHtml}${add}
-  <div class="tools"><span>–°–Њ—А—В–Є—А–Њ–≤–Ї–∞:</span>
-    <select id="sort"><option value="pr">–њ–Њ –њ—А–Є–Њ—А–Є—В–µ—В—Г</option><option value="due">–њ–Њ —Б—А–Њ–Ї—Г</option><option value="amt">–њ–Њ —Б—Г–Љ–Љ–µ</option><option value="new">–љ–Њ–≤—Л–µ —Б–≤–µ—А—Е—Г</option></select>
-    <select id="fstat"><option value="">–≤—Б–µ —Б—В–∞—В—Г—Б—Л</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <div class="tools"><span>Сортировка:</span>
+    <select id="sort"><option value="pr">по приоритету</option><option value="due">по сроку</option><option value="amt">по сумме</option><option value="new">новые сверху</option></select>
+    <select id="fstat"><option value="">все статусы</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
     <span class="sp"></span>
-    ${!isAll&&subs.length||isAll?'':''}${!isAll&&subs.length?`<label><input type="checkbox" id="sub" ${S.sub?'checked':''}> —Б –њ–Њ–і—А–∞–Ј–і–µ–ї–∞–Љ–Є</label>`:''}
-    <label><input type="checkbox" id="sd" ${S.showDone?'checked':''}> –≤—Л–њ–Њ–ї–љ–µ–љ–љ—Л–µ</label></div>
-  <div class="list">${rows.length?rows.map(rowHtml).join(''):'<div class="empty">–Ч–∞–і–∞—З –њ–Њ–Ї–∞ –љ–µ—В</div>'}</div>`;
+    ${!isAll&&subs.length||isAll?'':''}${!isAll&&subs.length?`<label><input type="checkbox" id="sub" ${S.sub?'checked':''}> с подразделами</label>`:''}
+    <label><input type="checkbox" id="sd" ${S.showDone?'checked':''}> выполненные</label></div>
+  <div class="list">${rows.length?rows.map(rowHtml).join(''):'<div class="empty">Задач пока нет</div>'}</div>`;
   $('#sort').value=S.sort;$('#fstat').value=S.fstat||'';
 }
 function render(){renderTree();renderMain();}
@@ -269,14 +269,14 @@ $('#tree').addEventListener('click',e=>{
   if(id==='all')return go('all');
   const n=node(id);
   if(a==='tog'){n.open=!n.open;save();return render()}
-  if(a==='sub'){const v=prompt('–Э–∞–Ј–≤–∞–љ–Є–µ –њ–Њ–і—А–∞–Ј–і–µ–ї–∞');if(v&&v.trim()){n.open=true;const c={id:uid(),title:v.trim(),parent:id,open:true,tasks:[]};S.nodes.push(c);S.cur=c.id;save();render()}return}
-  if(a==='ren'){const v=prompt('–Э–Њ–≤–Њ–µ –љ–∞–Ј–≤–∞–љ–Є–µ',n.title);if(v&&v.trim()){n.title=v.trim();save();render()}return}
+  if(a==='sub'){const v=prompt('Название подраздела');if(v&&v.trim()){n.open=true;const c={id:uid(),title:v.trim(),parent:id,open:true,tasks:[]};S.nodes.push(c);S.cur=c.id;save();render()}return}
+  if(a==='ren'){const v=prompt('Новое название',n.title);if(v&&v.trim()){n.title=v.trim();save();render()}return}
   if(a==='del'){const ids=[id,...desc(id)],cnt=ids.reduce((s,i)=>s+node(i).tasks.length,0);
-    if(!confirm(`–£–і–∞–ї–Є—В—М ¬Ђ${n.title}¬ї${ids.length>1?` –Є ${ids.length-1} –њ–Њ–і—А–∞–Ј–і.`:''}${cnt?` –≤–Љ–µ—Б—В–µ —Б ${cnt} –Ј–∞–і–∞—З.`:''}?`))return;
+    if(!confirm(`Удалить «${n.title}»${ids.length>1?` и ${ids.length-1} подразд.`:''}${cnt?` вместе с ${cnt} задач.`:''}?`))return;
     S.nodes=S.nodes.filter(x=>!ids.includes(x.id));if(!node(S.cur))S.cur=n.parent||'all';save();return render()}
   go(id);
 });
-$('#newRoot').onclick=()=>{const v=prompt('–Э–∞–Ј–≤–∞–љ–Є–µ —А–∞–Ј–і–µ–ї–∞');if(v&&v.trim()){const c={id:uid(),title:v.trim(),parent:null,open:true,tasks:[]};S.nodes.push(c);S.cur=c.id;save();render();document.body.classList.remove('open')}};
+$('#newRoot').onclick=()=>{const v=prompt('Название раздела');if(v&&v.trim()){const c={id:uid(),title:v.trim(),parent:null,open:true,tasks:[]};S.nodes.push(c);S.cur=c.id;save();render();document.body.classList.remove('open')}};
 
 /* main events */
 $('#view').addEventListener('click',e=>{
@@ -317,22 +317,22 @@ $('#dform').addEventListener('submit',e=>{
 const showBlk=()=>{$('#d-blkw').style.display=$('#d-st').value==='blocked'?'block':'none'};
 $('#d-st').onchange=()=>{showBlk();if($('#d-st').value==='blocked')$('#d-blk').focus()};
 $('#d-cancel').onclick=()=>$('#dlg').close();
-$('#d-del').onclick=()=>{if(!confirm('–£–і–∞–ї–Є—В—М –Ј–∞–і–∞—З—Г?'))return;const n=node(editing.sid);n.tasks=n.tasks.filter(x=>x.id!==editing.tid);save();$('#dlg').close();render()};
+$('#d-del').onclick=()=>{if(!confirm('Удалить задачу?'))return;const n=node(editing.sid);n.tasks=n.tasks.filter(x=>x.id!==editing.tid);save();$('#dlg').close();render()};
 
 /* misc */
 $('#burger').onclick=()=>document.body.classList.add('open');
 $('#scrim').onclick=()=>document.body.classList.remove('open');
-$('#cur').onclick=()=>{const v=prompt('–Ю–±–Њ–Ј–љ–∞—З–µ–љ–Є–µ –≤–∞–ї—О—В—Л (–љ–∞–њ—А–Є–Љ–µ—А: —Б—Г–Љ, $, вВљ)',S.currency);if(v&&v.trim()){S.currency=v.trim();save();render()}};
+$('#cur').onclick=()=>{const v=prompt('Обозначение валюты (например: сум, $, ₽)',S.currency);if(v&&v.trim()){S.currency=v.trim();save();render()}};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='plans-'+todayStr()+'.json';a.click()};
 $('#import').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s.nodes)throw 0;if(confirm('–Ч–∞–Љ–µ–љ–Є—В—М —В–µ–Ї—Г—Й–Є–µ –і–∞–љ–љ—Л–µ –Є–Љ–њ–Њ—А—В–Є—А–Њ–≤–∞–љ–љ—Л–Љ–Є?')){S=s;if(!S.currency)S.currency='—Б—Г–Љ';migrate();save();render()}}catch{alert('–Э–µ–≤–µ—А–љ—Л–є —Д–∞–є–ї')}};r.readAsText(f);e.target.value=''};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s.nodes)throw 0;if(confirm('Заменить текущие данные импортированными?')){S=s;if(!S.currency)S.currency='сум';migrate();save();render()}}catch{alert('Неверный файл')}};r.readAsText(f);e.target.value=''};
 /* ---- cloud sync (Supabase) ---- */
 const SK='tracker-sync';
 let SY={};try{SY=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
 const saveSY=()=>localStorage.setItem(SK,JSON.stringify(SY));
 let pushT=null,busy=false;
 const linked=()=>!!(SY.url&&SY.key&&SY.rt&&SY.uid);
-function setMsg(m,err){$('#sync').textContent=linked()?(err?'вШБ вЪ† –Њ—И–Є–±–Ї–∞ —Б–Є–љ—Е—А–Њ–љ–Є–Ј–∞—Ж–Є–Є':'вШБ вЬУ –Ю–±–ї–∞–Ї–Њ'):'вШБ –Ю–±–ї–∞–Ї–Њ';const e=$('#s-msg');if(e){e.textContent=m;e.style.color=err?'var(--red)':'var(--muted)'}}
+function setMsg(m,err){$('#sync').textContent=linked()?(err?'☁ ⚠ ошибка синхронизации':'☁ ✓ Облако'):'☁ Облако';const e=$('#s-msg');if(e){e.textContent=m;e.style.color=err?'var(--red)':'var(--muted)'}}
 async function http(path,{method='GET',body,token,headers={}}={}){
   const r=await fetch(SY.url.replace(/\/+$/,'')+path,{method,headers:{apikey:SY.key,'Content-Type':'application/json',...((token||!SY.key.startsWith('sb_'))?{Authorization:'Bearer '+(token||SY.key)}:{}),...headers},body:body?JSON.stringify(body):undefined});
   const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
@@ -346,31 +346,31 @@ async function push(t){const stamp=S.updated||Date.now();if(!S.updated)S.updated
   if(S.updated===stamp){S.dirty=false;localStorage.setItem(K,JSON.stringify(S))}}
 async function syncNow(){
   if(!linked()||busy)return;busy=true;
-  try{setMsg('–°–Є–љ—Е—А–Њ–љ–Є–Ј–∞—Ж–Є—ПвА¶');const t=await token();
+  try{setMsg('Синхронизация…');const t=await token();
     const rows=await http(`/rest/v1/plans?select=data&user_id=eq.${SY.uid}`,{token:t});
     const rem=rows&&rows[0];
     if(!rem){await push(t)}
     else{const ru=(rem.data&&rem.data.updated)||0;
       if(ru>(S.updated||0)){
-        if(S.dirty&&!confirm('–Т –Њ–±–ї–∞–Ї–µ –µ—Б—В—М –±–Њ–ї–µ–µ –љ–Њ–≤–∞—П –≤–µ—А—Б–Є—П, –∞ –љ–∞ —Н—В–Њ–Љ —Г—Б—В—А–Њ–є—Б—В–≤–µ –µ—Б—В—М –љ–µ—Б–Њ—Е—А–∞–љ—С–љ–љ—Л–µ –Є–Ј–Љ–µ–љ–µ–љ–Є—П.\nOK вАФ –≤–Ј—П—В—М –≤–µ—А—Б–Є—О –Є–Ј –Њ–±–ї–∞–Ї–∞ (–ї–Њ–Ї–∞–ї—М–љ—Л–µ –Є–Ј–Љ–µ–љ–µ–љ–Є—П –±—Г–і—Г—В –њ–Њ—В–µ—А—П–љ—Л).\n–Ю—В–Љ–µ–љ–∞ вАФ –Њ—Б—В–∞–≤–Є—В—М –ї–Њ–Ї–∞–ї—М–љ—Г—О –Є –њ–µ—А–µ–Ј–∞–њ–Є—Б–∞—В—М –Њ–±–ї–∞–Ї–Њ.'))await push(t);
+        if(S.dirty&&!confirm('В облаке есть более новая версия, а на этом устройстве есть несохранённые изменения.\nOK — взять версию из облака (локальные изменения будут потеряны).\nОтмена — оставить локальную и перезаписать облако.'))await push(t);
         else{S=rem.data;migrate();if(S.cur!=='all'&&!node(S.cur))S.cur='all';S.dirty=false;localStorage.setItem(K,JSON.stringify(S));render()}
       }else if(S.dirty||(S.updated||0)>ru)await push(t)}
-    setMsg('–°–Є–љ—Е—А–Њ–љ–Є–Ј–Є—А–Њ–≤–∞–љ–Њ '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))
-  }catch(e){setMsg('–Ю—И–Є–±–Ї–∞: '+e.message,true)}finally{busy=false}}
+    setMsg('Синхронизировано '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))
+  }catch(e){setMsg('Ошибка: '+e.message,true)}finally{busy=false}}
 function schedulePush(){if(!linked())return;clearTimeout(pushT);pushT=setTimeout(syncNow,1500)}
 function openSync(){$('#s-url').value=SY.url||'https://zwwhndsosqauzceotjri.supabase.co';$('#s-key').value=SY.key||'sb_publishable_Fht_2ZQXzodLTHYJq0YjvA_EJHTn1-h';$('#s-email').value=SY.email||'';$('#s-pw').value='';
-  $('#s-out').style.display=linked()?'':'none';setMsg(linked()?'–Я–Њ–і–Ї–ї—О—З–µ–љ–Њ: '+(SY.email||''):'–Э–µ –њ–Њ–і–Ї–ї—О—З–µ–љ–Њ');$('#sdlg').showModal()}
+  $('#s-out').style.display=linked()?'':'none';setMsg(linked()?'Подключено: '+(SY.email||''):'Не подключено');$('#sdlg').showModal()}
 async function doAuth(kind){
   const url=$('#s-url').value.trim(),key=$('#s-key').value.trim(),email=$('#s-email').value.trim(),pw=$('#s-pw').value;
-  if(!url||!key||!email||!pw)return setMsg('–Ч–∞–њ–Њ–ї–љ–Є—В–µ –≤—Б–µ –њ–Њ–ї—П',true);
+  if(!url||!key||!email||!pw)return setMsg('Заполните все поля',true);
   SY={url,key};
-  try{setMsg('–Я–Њ–і–Њ–ґ–і–Є—В–µвА¶');
+  try{setMsg('Подождите…');
     const j=await http(kind==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw}});
-    if(!j||!j.access_token){saveSY();return setMsg('–Р–Ї–Ї–∞—Г–љ—В —Б–Њ–Ј–і–∞–љ. –Я–Њ–і—В–≤–µ—А–і–Є—В–µ –њ–Њ—З—В—Г –њ–Њ –њ–Є—Б—М–Љ—Г, –Ј–∞—В–µ–Љ –љ–∞–ґ–Љ–Є—В–µ ¬Ђ–Т–Њ–є—В–Є¬ї.')}
+    if(!j||!j.access_token){saveSY();return setMsg('Аккаунт создан. Подтвердите почту по письму, затем нажмите «Войти».')}
     takeSession(j);$('#s-pw').value='';$('#s-out').style.display='';await syncNow()
-  }catch(e){setMsg('–Ю—И–Є–±–Ї–∞: '+e.message,true)}}
+  }catch(e){setMsg('Ошибка: '+e.message,true)}}
 $('#sync').onclick=openSync;$('#s-in').onclick=()=>doAuth('in');$('#s-up').onclick=()=>doAuth('up');$('#s-close').onclick=()=>$('#sdlg').close();
-$('#s-out').onclick=()=>{SY={url:SY.url,key:SY.key};saveSY();$('#s-out').style.display='none';setMsg('–Т—Л –≤—Л—И–ї–Є. –Ф–∞–љ–љ—Л–µ –Њ—Б—В–∞–ї–Є—Б—М –љ–∞ —Н—В–Њ–Љ —Г—Б—В—А–Њ–є—Б—В–≤–µ.')};
+$('#s-out').onclick=()=>{SY={url:SY.url,key:SY.key};saveSY();$('#s-out').style.display='none';setMsg('Вы вышли. Данные остались на этом устройстве.')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 window.addEventListener('online',syncNow);
 function syncInit(){setMsg('');syncNow()}
