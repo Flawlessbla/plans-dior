@@ -120,7 +120,7 @@ dialog .btns .sp{flex:1}
 </head>
 <body>
 <aside id="side">
-  <div class="brand"><span>📋 MY plans</span></div>
+  <div class="brand"><span>📋 My plans</span></div>
   <div id="tree"></div>
   <button class="newroot" id="newRoot">+ Новый раздел</button>
   <div class="sfoot">
@@ -185,7 +185,7 @@ function load(){
     {id:d,title:'✈️ Путешествия',parent:null,open:true,tasks:[]}]};
 }
 let S=load();
-const ST={todo:'Не начато',progress:'В работе',blocked:'Заблокировано',review:'На проверке',done:'Готово'};
+const ST={todo:'Не начато',progress:'В работе',blocked:'Блокер',review:'На проверке',done:'Выполнено'};
 const migrate=()=>S.nodes.forEach(n=>n.tasks.forEach(t=>{if(!t.status)t.status=t.done?'done':'todo';if(t.blocker==null)t.blocker='';t.done=t.status==='done'}));
 migrate();
 const save=()=>{S.updated=Date.now();S.dirty=true;localStorage.setItem(K,JSON.stringify(S));schedulePush()};
